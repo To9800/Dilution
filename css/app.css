@@ -219,6 +219,9 @@ svg.chart .ax{stroke:var(--line)}
 svg.chart .lim{stroke:var(--bad);stroke-dasharray:4 3}
 
 #print-area{display:none}
+.lbl{border:1px dashed #bbb;overflow:hidden;display:flex;gap:1.5mm;align-items:center;padding:1mm 1.5mm;background:#fff;color:#000;line-height:1.15}
+.lbl svg{flex:0 0 auto}
+#print-area .labels{display:grid}
 @media print{
   :root,[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#999;--field:#fff;--acc:#000;--acc-soft:#fff;color-scheme:light}
   @page{margin:12mm}

@@ -50,7 +50,7 @@ function drawHome(el){
     '<div class="chips" style="margin-top:10px">'+[['tree','🗄 Rangement'],['fav','⭐ Favoris ('+S.samples.filter(s=>s.fav).length+')'],['queue','📥 À placer ('+Q.length+')'],['out','📤 Retirés ('+S.samples.filter(s=>s.status==='retiré').length+')']].map(([k,l])=>'<button class="chip'+(view.tab===k&&!q?' on':'')+'" data-tab="'+k+'">'+l+'</button>').join('')+'</div>'+
     (hasDemo()?'<div class="msg warn">Données de <b>démonstration</b> affichées pour découvrir l\'outil. <button class="b s" id="st-nodemo">Supprimer la démo</button></div>':'')+
     '</div><div class="card">'+body+
-    (view.tab==='tree'&&!q?'<div class="actions"><button class="b p" id="st-nu">+ Congélateur / frigo</button><button class="b" id="st-csv">⬇ Export CSV</button>'+(hasDemo()?'':'<button class="b" id="st-demo">Charger la démo</button>')+'</div>':'')+'</div>';
+    (view.tab==='tree'&&!q?'<div class="actions"><button class="b p" id="st-nu">+ Congélateur / frigo</button><button class="b" id="st-csv">⬇ Export CSV</button><button class="b" id="st-xlsx">⬇ Excel</button>'+(hasDemo()?'':'<button class="b" id="st-demo">Charger la démo</button>')+'</div>':'')+'</div>';
   $('st-q').oninput=e=>{ view.q=e.target.value; const p=e.target.selectionStart; drawHome(el); $('st-q').focus(); $('st-q').setSelectionRange(p,p); };
   el.querySelectorAll('[data-tab]').forEach(c=>c.onclick=()=>{ view.tab=c.dataset.tab; view.q=''; drawHome(el); });
   el.querySelectorAll('[data-box]').forEach(c=>c.onclick=()=>{ view.box=c.dataset.box; view.sel.clear(); view.multi=false; draw(); window.scrollTo({top:0}); });
@@ -65,6 +65,7 @@ function drawHome(el){
   const nd=$('st-nodemo'); if(nd) nd.onclick=()=>{ if(confirm('Supprimer toutes les données de démonstration ?')){ removeDemo(); drawHome(el); } };
   const dm=$('st-demo'); if(dm) dm.onclick=()=>{ loadDemo(); drawHome(el); };
   const cs=$('st-csv'); if(cs) cs.onclick=exportCSV;
+  const cx=$('st-xlsx'); if(cx) cx.onclick=()=>exportCSV(null,true);
 }
 function sampleLine(s){ return '<div class="list-item" data-sid="'+s.id+'"><span class="dot" style="background:'+esc(s.color||'#888')+'"></span><div class="grow"><div class="t">'+(s.fav?'⭐ ':'')+esc(s.name)+'</div><div class="muted">'+esc([s.project,s.matrix,s.volume].filter(Boolean).join(' · '))+'</div><div class="muted">📍 '+esc(pathOf(s))+'</div></div></div>'; }
 function editUnit(u){
@@ -165,8 +166,11 @@ function moveDialog(L,restock){
       save(); closeModal(); view.sel.clear(); draw(); toast('Déplacé(s)'); };
   });
 }
-function exportCSV(list){
+function exportCSV(list,xl){
   const L=Array.isArray(list)? list : S.samples;
+  const COLS=[{k:'name',h:'Échantillon'},{k:'project',h:'Projet'},{k:'matrix',h:'Matrice'},{k:'date',h:'Date'},{k:'volume',h:'Volume'},{k:'aliquots',h:'Aliquotes'},{k:'by',h:'Préparé par'},{k:'unit',h:'Congélateur'},{k:'rack',h:'Rack'},{k:'box',h:'Boîte'},{k:'pos',h:'Position'},{k:'status',h:'Statut'},{k:'comment',h:'Commentaire'}];
+  const R=L.map(s=>{ const b=S.boxes.find(x=>x.id===s.boxId); const u=b?unitOf(b):{}; return {name:s.name, project:s.project, matrix:s.matrix, date:s.date, volume:s.volume, aliquots:s.aliquots, by:s.by, unit:u.unit?u.unit.name:'', rack:u.rack?u.rack.name:'', box:b?b.name:'', pos:b?rowLetter(s.row)+(s.col+1):'', status:s.status, comment:s.comment}; });
+  if(xl){ downloadXLSX('echantillons_'+todayISO(),'Échantillons',COLS.map(c=>c.h),R.map(o=>COLS.map(c=>o[c.k]??''))); return; }
   download('echantillons_'+todayISO()+'.csv', toCSV(L.map(s=>{ const b=S.boxes.find(x=>x.id===s.boxId); const u=b?unitOf(b):{}; return {name:s.name, project:s.project, matrix:s.matrix, date:s.date, volume:s.volume, aliquots:s.aliquots, by:s.by, unit:u.unit?u.unit.name:'', rack:u.rack?u.rack.name:'', box:b?b.name:'', pos:b?rowLetter(s.row)+(s.col+1):'', status:s.status, comment:s.comment}; }),
     [{k:'name',h:'Échantillon'},{k:'project',h:'Projet'},{k:'matrix',h:'Matrice'},{k:'date',h:'Date'},{k:'volume',h:'Volume'},{k:'aliquots',h:'Aliquotes'},{k:'by',h:'Préparé par'},{k:'unit',h:'Congélateur'},{k:'rack',h:'Rack'},{k:'box',h:'Boîte'},{k:'pos',h:'Position'},{k:'status',h:'Statut'},{k:'comment',h:'Commentaire'}]), 'text/csv;charset=utf-8');
 }

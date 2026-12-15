@@ -29,7 +29,7 @@ function render(el){ el.innerHTML='<div id="pc-main"></div>'; draw(); }
 function draw(){ const el=$('pc-main'); if(!el) return; if(view.mode==='sess') return drawSess(el); if(view.mode==='pip') return drawPip(el); if(view.mode==='tol') return drawTol(el); drawList(el); }
 function drawList(el){
   el.innerHTML='<div class="card"><div class="flex"><h2 style="margin:0">🎯 Pipettes du labo</h2><button class="b p right" id="pc-add">+ Pipette</button></div>'+
-    '<div class="actions" style="margin-top:8px"><button class="b s" id="pc-import">Importer les pipettes des Réglages</button><button class="b s" id="pc-tol">Tolérances (ISO 8655)</button><button class="b s" id="pc-csv">⬇ Export CSV des contrôles</button></div><div style="margin-top:12px">'+
+    '<div class="actions" style="margin-top:8px"><button class="b s" id="pc-import">Importer les pipettes des Réglages</button><button class="b s" id="pc-tol">Tolérances (ISO 8655)</button><button class="b s" id="pc-csv">⬇ Export CSV des contrôles</button><button class="b s" id="pc-xlsx">⬇ Excel</button></div><div style="margin-top:12px">'+
     (D.pips.length? D.pips.map(p=>{ const c=lastCheck(p), du=dueOf(p); return '<div class="list-item" data-id="'+p.id+'"><span class="ic fam-labo" style="width:38px;height:38px;font-size:19px">🎯</span><div class="grow"><div class="t">'+esc(p.name)+(p.serial?' <span class="muted">n° '+esc(p.serial)+'</span>':'')+'</div><div class="muted">'+fmt(num(p.vmin))+'–'+fmt(num(p.vmax))+' µL'+(p.brand?' · '+esc(p.brand):'')+(p.location?' · '+esc(p.location):'')+'</div></div>'+
       (c?'<span class="tag '+(c.ok?'ok':'bad')+'">'+(c.ok?'conforme':'non conforme')+'</span>':'')+' <span class="tag '+du.cls+'">'+esc(du.t)+'</span></div>'; }).join('')
       : '<div class="empty">Aucune pipette enregistrée. Ajoute-les une par une ou importe celles des Réglages.</div>')+'</div></div>';
@@ -37,6 +37,7 @@ function drawList(el){
   $('pc-import').onclick=()=>{ let n=0; settings.pipettes.forEach(sp=>{ if(!D.pips.some(p=>p.name===sp.n)){ D.pips.push({id:uid(), name:sp.n, serial:'', brand:'', vmin:String(sp.min), vmax:String(sp.max), type:'variable', location:'', interval:'', notes:''}); n++; } }); save(); draw(); toast(n+' pipette(s) importée(s)'); };
   $('pc-tol').onclick=()=>{ view.mode='tol'; draw(); };
   $('pc-csv').onclick=exportCSV;
+  $('pc-xlsx').onclick=()=>{ const rows=[]; D.checks.forEach(c=>{ const p=D.pips.find(x=>x.id===c.pipId)||{}; c.res.forEach(r=>rows.push([p.name,p.serial||'',c.date,c.op||'',num(c.temp),r.V0,r.masses.length,+r.mean.toPrecision(7),+r.es.toPrecision(4),+r.esPct.toPrecision(4),+r.s.toPrecision(4),+r.cv.toPrecision(4),r.ok?'conforme':'non conforme'])); }); downloadXLSX('controles_pipettes_'+todayISO(),'Contrôles pipettes',['Pipette','N° série','Date','Opérateur','T eau (°C)','Volume testé (µL)','n','Moyenne (µL)','Erreur syst. (µL)','Erreur syst. (%)','Écart-type (µL)','CV (%)','Résultat'],rows); };
   el.querySelectorAll('.list-item').forEach(it=>it.onclick=()=>{ view={mode:'pip', id:it.dataset.id}; draw(); window.scrollTo({top:0}); });
 }
 function chartSVG(cs,p){

@@ -347,6 +347,11 @@ function boot(){
   // boutons ajoutés aux outils d'origine
   if(toolById('plaque')){ $('g-csv').insertAdjacentHTML('afterend',' <button class="b" id="g-plate">→ Plaque (assistant de pipetage)</button>');
     $('g-plate').onclick=()=>{ if(!state.gamme){ toast('Complète d\'abord la gamme'); return; } go('plaque',{gamme:'1'}); }; }
+  /* exports Excel (nouveauté) */
+  $('inv-export').insertAdjacentHTML('afterend',' <button class="b" id="inv-xlsx">⬇ Excel</button>');
+  $('inv-xlsx').onclick=()=>downloadXLSX('inventaire_solutions_'+todayISO(),'Inventaire',INV_COLS.map(c=>c.h),inventory.map(it=>INV_COLS.map(c=>c.k==='conc'? (it.conc_ug==null?'':Number(fromUg(it.conc_ug,it.unit,it.mw).toPrecision(6))) : c.k==='mw'? (it.mw?Number(it.mw.toPrecision(6)):'') : (it[c.k]??''))));
+  $('j-export').insertAdjacentHTML('afterend',' <button class="b" id="j-xlsx">⬇ Excel</button>');
+  $('j-xlsx').onclick=()=>downloadXLSX('journal_preparations_'+todayISO(),'Journal',['Date','Type','Titre','Étude','Opérateur','Détail'],journal.map(j=>[new Date(j.ts).toLocaleString('fr-FR'),j.type,j.title,j.study,j.op,j.summary]));
   unitHints(document);
   bindHome();
   $('tb-menu').onclick=openDrawer; $('drawer-bg').onclick=closeDrawer;
