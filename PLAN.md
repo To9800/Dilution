@@ -1,6 +1,20 @@
 # Plan — Labo de poche (évolution de l'appli Dilutions LC/MS)
 
-> Statut : **en attente**. On démarre quand Théo le dit (semaine du 14/12/2026).
+> Statut : **réalisé le 15/12/2026** (v2 en ligne) — détail, valeurs par défaut et points à vérifier dans [NOUVEAUTES.md](NOUVEAUTES.md). Ancienne version : `/v1/`.
+>
+> | Étape | Statut |
+> |---|---|
+> | 0. Outils existants rangés + aide ❓, historique ⟲, unités en clair | ✅ fait |
+> | 1. Accueil modulable + recettes + restructuration | ✅ fait |
+> | 2. Convertisseur + minuteur / compteur | ✅ fait |
+> | Tables de référence (§4) | ✅ fait (quelques colonnes volontairement laissées de côté, voir NOUVEAUTES.md) |
+> | 3. Vérification des pipettes | ✅ fait |
+> | 4. Égaliseur de concentrations | ✅ fait |
+> | 5. Assistant de pipetage / plaque + worklist | ✅ fait (format de worklist générique, à ajuster au logiciel de l'instrument) |
+> | 6. Rangement des échantillons | ✅ fait |
+> | 9. Réglages / sauvegarde / corbeille 30 j | ✅ fait |
+> | Stockage IndexedDB | ⏸ partiel : tout reste dans le stockage local (suffisant pour quelques milliers d'échantillons) |
+> | Glisser-déposer des tuiles au doigt | ⏸ partiel : flèches ◀ ▶ sur téléphone, glisser-déposer sur PC |
 > Principe : reprendre les **idées** d'outils vues dans une appli de labo du commerce, mais avec **notre propre design**, **en français**, **modulable**, **sans pub ni abonnement**, **hors ligne**, et **adapté à la LC/MS / métabolomique**.
 > Rien n'est copié de l'appli d'origine (nom, logo, icônes, textes, illustrations) : seulement les fonctionnalités.
 

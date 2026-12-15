@@ -1,7 +1,7 @@
 {
   "name": "Dilutions LC/MS",
   "short_name": "Dilutions",
-  "description": "Préparation des étalons LC/MS : solution mère, dilution pour injection, gamme, mélange.",
+  "description": "Labo de poche LC/MS : dilutions, gammes, recettes, pipettes, plaques, rangement des échantillons.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

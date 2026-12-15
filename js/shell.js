@@ -328,6 +328,7 @@ function renderHelpPanel(p){
   '<h4>Thème</h4><p>Bouton 🌙 en haut, ou Réglages → Apparence : Automatique (suit le téléphone), Clair ou Sombre.</p>'+
   '<h4>Où sont mes données ?</h4><p>Tout reste sur cet appareil (rien n\'est envoyé sur internet). Exporte régulièrement la <b>sauvegarde complète</b> (Réglages). Ce qui est supprimé reste 30 jours dans la corbeille. Si tu vides les données de navigation de Chrome, tout est effacé.</p>'+
   '<h4>Mise à jour sur le téléphone</h4><p>La nouvelle version arrive à la prochaine ouverture avec du réseau (au besoin, fermer et rouvrir l\'appli).</p>'+
+  '<h4>Nouveautés de la version 2</h4><p>Recettes, convertisseur, minuteurs, compteurs, tables de référence, adduits, erreur de masse, vérification des pipettes, égaliseur, assistant de pipetage, rangement des échantillons, étiquettes avec QR code, phases mobiles d\'une séquence, exports Excel, alertes sur l\'accueil. L\'ancienne version reste disponible : <a href="v1/">version 1</a>.</p>'+
   '<h4>Avertissement</h4><p>Outil d\'aide au calcul : vérifie toujours les valeurs critiques avant préparation.</p></div>';
 }
 
@@ -362,6 +363,11 @@ function boot(){
   $('tb-theme').onclick=()=>{ const cur=document.documentElement.dataset.theme; setTheme(cur==='dark'?'light':'dark'); toast(cur==='dark'?'Thème clair':'Thème sombre'); };
   $('modal-bg').addEventListener('click',e=>{ if(e.target.id==='modal-bg') closeModal(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('modal-bg').hidden) closeModal(); else closeDrawer(); } });
+  const sumUpd=()=>{ const st=studyInfo(); $('study-sum').innerHTML='📁 '+esc(st.name||'Étude ?')+' · 👤 '+esc(st.op||'opérateur ?')+' · '+esc(frDate(st.date))+' <span style="color:var(--acc)">✎</span>'; };
+  const sb=$('studybar'); if(!ui.studyOpen) sb.classList.add('collapsed'); sumUpd();
+  $('study-sum').onclick=()=>{ sb.classList.remove('collapsed'); ui.studyOpen=true; saveUI(); $('st-name').focus(); };
+  ['st-name','st-op','st-date'].forEach(id=>$(id).addEventListener('input',sumUpd));
+  ['st-name','st-op','st-date'].forEach(id=>$(id).addEventListener('blur',()=>setTimeout(()=>{ if(!sb.contains(document.activeElement)){ sb.classList.add('collapsed'); ui.studyOpen=false; saveUI(); } },150)));
   renderSettingsExtra();
   window.addEventListener('hashchange',route);
   window.addEventListener('beforeunload',()=>histCapture(curTool));
