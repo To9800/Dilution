@@ -15,6 +15,7 @@
   document.documentElement.dataset.theme=t; }catch(e){} })();
 </script>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 <div id="topbar">
@@ -36,8 +37,11 @@
 <nav id="drawer" aria-label="Tous les outils"></nav>
 <main>
 
-<!-- ============ ACCUEIL ============ -->
-<section class="panel" id="tab-accueil">
+<!-- ============ ACCUEIL (nouveau) ============ -->
+<section class="panel" id="tab-accueil"><div id="home2" class="home-wrap"></div></section>
+
+<!-- ============ TOUS LES OUTILS (tuiles modulables) ============ -->
+<section class="panel" id="tab-outils">
   <div class="home-search"><span class="lens">🔎</span><input id="home-q" type="search" placeholder="Rechercher un outil, un composé, une solution, un échantillon…" autocomplete="off"></div>
   <div id="search-res" class="card" style="padding:0;overflow:hidden" hidden></div>
   <div id="home-alerts" class="alerts"></div>
@@ -377,6 +381,12 @@
 <div id="tool-panels"></div>
 </main>
 <datalist id="lib-list"></datalist>
+<nav id="bottomnav" aria-label="Navigation principale">
+  <a href="#/accueil" data-nav="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#/preps" data-nav="preps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>Préparations</a>
+  <a href="#/inv" data-nav="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Inventaire</a>
+  <a href="#/outils" data-nav="outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Outils</a>
+</nav>
 <div id="modal-bg" hidden><div id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="print-area"></div>
 <div id="toast"></div>
@@ -396,6 +406,7 @@
 <script src="js/tools/plaque.js"></script>
 <script src="js/tools/echantillons.js"></script>
 <script src="js/tools/extras.js"></script>
+<script src="js/v2.js"></script>
 <script src="js/shell.js"></script>
 </body>
 </html>

@@ -22,6 +22,8 @@ registerTool({id:'lib', name:'Bibliothèque de composés', fam:'ref', icon:'🧪
   help:'<p>Sert à l\'autocomplétion et au calcul automatique de la masse molaire et des m/z. Formules : C, H, N, O, S, P, halogènes, Na, K, Ca, Mg, Li, Si, D ; parenthèses et hydrates (·H2O) acceptés. Tout est modifiable.</p>'});
 registerTool({id:'settings', name:'Réglages', fam:'sys', icon:'⚙️', desc:'Thème, pipettes, sauvegarde', kw:'reglages parametres theme sombre pipettes sauvegarde restauration',
   help:'<p>Réglages du labo (volume minimal, pipettes, lieux de conservation), thème, sauvegarde complète (fichier JSON) et restauration, corbeille.</p>'});
+registerTool({id:'outils', name:'Tous les outils', fam:'sys', icon:'🧰', noTile:true, kw:'outils boite a outils tuiles',
+  help:'<p>Tous les outils de l\'appli, rangés par familles. <b>✎ Personnaliser</b> (en bas) : masquer, épingler en favori, déplacer, changer la taille des tuiles. La recherche trouve outils, composés, solutions, recettes, échantillons et lignes des tables.</p>'});
 registerTool({id:'corbeille', name:'Corbeille', fam:'sys', icon:'🗑️', desc:'Supprimés récemment (30 j)', kw:'corbeille supprime restaurer', render:renderTrashPanel, onShow:renderTrashPanel,
   help:'<p>Tout ce qui est supprimé (solutions, lignes du journal, composés, recettes, échantillons, runs…) est gardé 30 jours ici et peut être restauré.</p>'});
 registerTool({id:'aide', name:'Aide & nouveautés', fam:'sys', icon:'❓', desc:'Mode d\'emploi', kw:'aide mode emploi nouveautes', render:renderHelpPanel});
@@ -64,7 +66,10 @@ function route(){
   const p=panelOf(id); p.classList.add('active');
   if(t && t.render && !rendered.has(id)){ rendered.add(id); try{ t.render(p, params); }catch(e){ console.error(e); p.innerHTML=msg('bad','Erreur dans cet outil : '+esc(e.message)); } }
   else if(t && t.onShow) try{ t.onShow(p, params); }catch(e){ console.error(e); }
-  if(id==='accueil') renderHome();
+  if(id==='accueil' && typeof renderHome2==='function') try{ renderHome2(p); }catch(e){ console.error(e); }
+  if(id==='outils') renderHome();
+  document.body.classList.toggle('on-home', id==='accueil'||id==='dilution');
+  if(typeof updateNav==='function') updateNav(id);
   $('tb-title').innerHTML = t? esc(t.name) : 'Dilutions LC/MS <small>labo de poche</small>';
   $('tb-back').hidden = id==='accueil'; $('tb-menu').hidden = id!=='accueil' && window.innerWidth<520;
   $('tb-help').hidden = !(t && t.help); $('tb-hist').hidden = !(t && t.hist);
@@ -92,7 +97,7 @@ const DEFAULT_ORDER=['stock','inj','gamme','mix','c1v1','convert','phases','rece
 function orderedTools(){
   const ord=ui.home.order||[];
   const pos=id=>{ const i=ord.indexOf(id); if(i>=0) return i; const d=DEFAULT_ORDER.indexOf(id); return 1000+(d>=0?d:500+TOOLS.findIndex(t=>t.id===id)); };
-  return [...TOOLS].sort((a,b)=>pos(a.id)-pos(b.id));
+  return TOOLS.filter(t=>!t.noTile).sort((a,b)=>pos(a.id)-pos(b.id));
 }
 function badgeOf(t){ try{ return t.badge? t.badge() : null; }catch(e){ return null; } }
 function tileHTML(t, inFav){
@@ -171,7 +176,7 @@ function bindHome(){
   $('home-q').addEventListener('input',renderSearch);
   $('home-q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('home-q').value=''; renderSearch(); } if(e.key==='Enter'){ const f=$('search-res').querySelector('.sr'); if(f) f.click(); } });
 }
-function updateBadges(){ if(curTool==='accueil' && !homeEdit && $('home-tiles').children.length) renderHome(); }
+function updateBadges(){ if(curTool==='outils' && !homeEdit && $('home-tiles').children.length) renderHome(); }
 
 /* ================= Recherche globale ================= */
 let searchHits=[];
@@ -322,7 +327,7 @@ function renderTrashPanel(p){
 /* ================= Aide générale ================= */
 function renderHelpPanel(p){
   p.innerHTML='<div class="card help"><h2>Mode d\'emploi rapide</h2>'+
-  '<h4>L\'accueil</h4><p>Les outils sont rangés par familles (Calculs, Préparations, Outils labo, Stockage, Références, Suivi). <b>✎ Personnaliser l\'accueil</b> (en bas) : masquer/afficher une tuile 👁, l\'épingler en favori ⭐ (elle passe tout en haut), la déplacer ◀ ▶ (ou glisser-déposer sur PC), changer sa taille ▢. Le menu ☰ donne accès à tous les outils, même masqués. La recherche 🔎 trouve outils, composés, solutions, recettes, échantillons et lignes des tables.</p>'+
+  '<h4>Nouvelle dilution (l\'essentiel)</h4><p>Sur l\'accueil, choisis ton point de départ (pesée, solution existante, liste d\'échantillons) puis laisse-toi guider : <b>Contexte → Départ → Objectif → Plan</b>. Chaque étape a sa bulle d\'aide ❓. Au plan, touche chaque étape quand elle est faite, puis Enregistrer / Imprimer / Étiquette.</p><h4>Tous les outils</h4><p>Barre du bas → <b>Outils</b>. Les outils sont rangés par familles (Calculs, Préparations, Outils labo, Stockage, Références, Suivi). <b>✎ Personnaliser l\'accueil</b> (en bas) : masquer/afficher une tuile 👁, l\'épingler en favori ⭐ (elle passe tout en haut), la déplacer ◀ ▶ (ou glisser-déposer sur PC), changer sa taille ▢. Le menu ☰ donne accès à tous les outils, même masqués. La recherche 🔎 trouve outils, composés, solutions, recettes, échantillons et lignes des tables.</p>'+
   '<h4>Cas courant : quelques mg → solution au 1/1000 pour la MS</h4><p>1. <b>Solution mère</b> : choisis le composé, saisis la masse réellement pesée et la concentration visée. 2. 💾 Ajouter à l\'inventaire puis → Diluer pour injection. 3. <b>Dilution injection</b> : 1/1000 par défaut, plans en 2-3 étapes si le prélèvement direct est trop petit. Imprime la fiche.</p>'+
   '<h4>Sur chaque outil</h4><p>❓ en haut à droite : l\'aide de l\'outil. ⟲ : les derniers calculs, à recharger en un clic. Sous les champs, l\'unité est rappelée en toutes lettres.</p>'+
   '<h4>Thème</h4><p>Bouton 🌙 en haut, ou Réglages → Apparence : Automatique (suit le téléphone), Clair ou Sombre.</p>'+
@@ -341,6 +346,8 @@ function migrate(){
     const oldTab=load('tab',null); if(oldTab && !localStorage.getItem('dil_route')) try{ localStorage.setItem('dil_route', oldTab==='help'?'aide':oldTab); }catch(e){}
     store('schema',2);
   }
+  /* nouveau look (v2.1) : thème sombre par défaut une seule fois, modifiable ensuite */
+  if(!ui.v21){ ui.v21=true; ui.theme='dark'; saveUI(); }
 }
 function boot(){
   migrate(); trashPurge(); applyTheme();
@@ -359,7 +366,7 @@ function boot(){
   $('tb-back').onclick=()=>go('accueil'); $('tb-title').onclick=()=>go('accueil');
   $('tb-help').onclick=()=>{ const t=toolById(curTool); if(t&&t.help) modal('<h2>❓ '+esc(t.name)+'</h2><div class="help">'+t.help+'</div><div class="actions"><button class="b right" data-close>Fermer</button></div>'); };
   $('tb-hist').onclick=openHist;
-  $('tb-search').onclick=()=>{ go('accueil'); setTimeout(()=>$('home-q').focus(),50); };
+  $('tb-search').onclick=()=>{ go('outils'); setTimeout(()=>$('home-q').focus(),50); };
   $('tb-theme').onclick=()=>{ const cur=document.documentElement.dataset.theme; setTheme(cur==='dark'?'light':'dark'); toast(cur==='dark'?'Thème clair':'Thème sombre'); };
   $('modal-bg').addEventListener('click',e=>{ if(e.target.id==='modal-bg') closeModal(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!$('modal-bg').hidden) closeModal(); else closeDrawer(); } });
@@ -371,7 +378,7 @@ function boot(){
   renderSettingsExtra();
   window.addEventListener('hashchange',route);
   window.addEventListener('beforeunload',()=>histCapture(curTool));
-  if(!location.hash){ const r=localStorage.getItem('dil_route'); history.replaceState(null,'','#/'+(r&&toolById(r)?r:'accueil')); }
+  if(!location.hash) history.replaceState(null,'','#/accueil');
   route();
 }
 boot();

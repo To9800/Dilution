@@ -1,4 +1,21 @@
-# Nouveautés — Dilutions LC/MS v2 « labo de poche » (15/12/2026)
+# Nouveautés — Dilutions LC/MS
+
+## v2.1 — nouveau look « labo doux », centré sur la dilution (15/12/2026, soir)
+
+Suite au retour de Théo (« trop d'outils, pas assez guidé, look ancien ») et au choix de la maquette **C en mode sombre** :
+- **Accueil épuré** : « Nouvelle dilution — Tu pars de quoi ? » avec 3 points de départ (pesée de poudre, solution existante, liste d'échantillons), préparations récentes à reprendre, alertes, quelques calculs rapides.
+- **Parcours guidé en 4 étapes** avec barre de progression et bulle d'aide ❓ à chaque étape :
+  1. **Contexte** : étude, opérateur, matrice, ionisation, diluant, injections prévues (→ volume à préparer), zone de travail de la méthode (facultatif, sert à proposer cibles et gamme) ;
+  2. **Départ** : pesée (composé, masse réelle, pureté/sel, solution mère visée), solution de l'inventaire, ou liste collée depuis Excel (concentrations à égaliser ou masses à normaliser) ;
+  3. **Objectif** : concentration dans le vial (propositions selon le contexte) ou gamme, volume calculé automatiquement ;
+  4. **Plan** : chemin en pastilles (pesée → mère → intermédiaires → finale), étapes à cocher en gros chiffres, autres plans possibles, Enregistrer (préparations + journal + solution mère à l'inventaire), Imprimer, Étiquette, Plaque.
+- **Barre de navigation en bas** : Accueil · Préparations · Inventaire · Outils. Tous les anciens outils sont dans « Outils » (tuiles toujours personnalisables).
+- **Nouveau thème** (police Manrope intégrée hors ligne, cartes arrondies, gros boutons) ; **sombre par défaut**, clair disponible (bouton lune ou Réglages).
+- Calculs identiques (vérifié : Phe 2,37 mg → 2,37 mL pour 1 mg/mL ; 1/1000 → 1/100 puis 1/10, 100 µL à préparer pour 3 × 5 µL + 50 µL de volume mort).
+
+---
+
+## v2 « labo de poche » (15/12/2026, matin)
 
 👉 **Appli : https://to9800.github.io/Dilution/** · ancienne version conservée : **https://to9800.github.io/Dilution/v1/**
 

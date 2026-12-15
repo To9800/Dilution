@@ -2,6 +2,8 @@
 
 Appli web hors ligne (PWA) pour la paillasse LC/MS / métabolomique, en français, sans compte, sans pub.
 
+**L'essentiel : « Nouvelle dilution »**, un parcours guidé en 4 étapes (Contexte → Départ → Objectif → Plan) depuis une pesée, une solution existante ou une liste d'échantillons. Tout le reste est dans « Outils ».
+
 👉 **Utiliser l'appli : https://to9800.github.io/Dilution/** (ancienne version : https://to9800.github.io/Dilution/v1/)
 
 - **Calculs** : solution mère (pesée, pureté, sel/hydrate, M et m/z depuis la formule), dilution pour injection (plans multi-étapes), gamme d'étalonnage, mélange, C1·V1, convertisseur d'unités (dont tr/min ↔ g)
