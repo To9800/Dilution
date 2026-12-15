@@ -200,7 +200,7 @@ body.home-edit .tile .badge{display:none}
 .box-grid{display:grid;gap:3px}
 .box-grid .pos{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--field);font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;padding:1px;line-height:1.05;color:var(--ink);word-break:break-all}
 .box-grid .pos.full{color:#fff;font-weight:600}
-.box-grid .pos.sel{outline:3px solid var(--acc);outline-offset:-1px}
+.box-grid .pos.sel{outline:3px dashed var(--ink);outline-offset:-3px;filter:saturate(1.4) brightness(1.1)}
 .box-grid .pos.hit{outline:3px solid #e3a008;outline-offset:-1px}
 .box-grid .hd{font-size:11px;color:var(--muted);display:grid;place-items:center}
 
