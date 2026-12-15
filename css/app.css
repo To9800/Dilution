@@ -212,7 +212,7 @@ body.home-edit .tile .badge{display:none}
 
 /* ---- graphiques ---- */
 svg.chart{width:100%;height:auto;max-height:260px}
-svg.chart text{fill:var(--muted);font-size:11px}
+svg.chart text{fill:var(--muted);font-size:17px}
 svg.chart .ax{stroke:var(--line)}
 svg.chart .lim{stroke:var(--bad);stroke-dasharray:4 3}
 
