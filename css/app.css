@@ -123,6 +123,8 @@ details{margin:6px 0 4px}details summary{cursor:pointer;color:var(--acc);font-si
 .empty{padding:22px;text-align:center;color:var(--muted)}
 .right{margin-left:auto}
 .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.flex{flex-wrap:nowrap;align-items:flex-start}
+label.flex input[type=checkbox]{margin-top:4px}
 .nowrap{white-space:nowrap}
 
 /* ---- icônes de tuiles ---- */
