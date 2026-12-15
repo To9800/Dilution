@@ -50,7 +50,9 @@ function computePlan(){
   const Vf=vFinal(), minP=settings.minPip;
   if(W.from==='liste'){
     const out=si.rows.map(r=>{ if(W.s.listMode==='norm'){ const k=num(W.g.ratio); return {name:r.name, v:r.v, vsol:r.v*k}; }
-      const Ci=toUg(r.v, W.s.listUnit), Ct=toUg(num(W.g.c), W.g.u); if(!(Ct>0)) return {name:r.name, v:r.v, err:'cible ?'};
+      const lu=W.s.listUnit==='ng/µL'?'µg/mL':W.s.listUnit, Ci=toUg(r.v, lu), Ct=toUg(num(W.g.c), W.g.u);
+      if(!(Ct>0)) return {name:r.name, v:r.v, err: isMolar(W.g.u)? 'cible en molaire : utilise une unité massique pour une liste' : 'cible ?'};
+      if(!(Ci>0)) return {name:r.name, v:r.v, err:'unité molaire : utilise une unité massique pour une liste'};
       const R=Ci/Ct; if(R<1) return {name:r.name, v:r.v, err:'trop dilué ('+fmt(R*100,3)+' % de la cible)'};
       const vs=Vf/R; return {name:r.name, v:r.v, vs, vd:Vf-vs, warn: vs<minP? 'prélèvement < '+fmt(minP)+' µL : prédiluer au 1/'+fmt(Math.pow(10,Math.ceil(Math.log10(minP/vs)))) : ''}; });
     return {ok:true, kind:'liste', si, Vf, rows:out};
@@ -348,6 +350,7 @@ registerTool({id:'preps', name:'Préparations', fam:'sys', icon:'📋', desc:'Te
 addSearch(q=>preps.filter(p=>norm(p.title+' '+p.sub).includes(q)).slice(0,5).map(p=>({kind:'Préparation', title:p.title, sub:p.sub, icon:'🧪', fam:'calc', open:()=>openPrep(p.id)})));
 
 /* ---------- barre du bas ---------- */
+window.V21={computePlan:()=>computePlan(), setW:o=>{ W=o; }, newW:f=>newW(f), ctx:()=>ctx, startInfo:()=>startInfo(), volAuto:()=>volAuto()};
 window.updateNav=function(id){
   const map={accueil:'accueil', dilution:'accueil', preps:'preps', journal:'preps', inv:'inv'};
   const on=map[id]||'outils';
